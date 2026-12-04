@@ -66,6 +66,8 @@ public class UserQueryBuilder(IRqlQueryable<User> rql)
 }
 ```
 
+`Select` accepts only property paths: optionally signed (`+name`, `-name`, `-*`), dotted (`reference.name`) or grouped (`reference(id,name)`, `-(name,desc)`). Operators, functions and pointers (`eq`, `in`, `any`, `not`, `or`, `self`, …) are rejected with a `select:unsupported_expr` validation error (`Expression 'eq' is not permitted in select.`), so a typo like `select=id,order=-name` (a comma in place of `&`) fails instead of being half-applied.
+
 ### Customizing a call
 
 The `configure` callback of `Transform` and `BuildGraph` receives `IRqlTransformOptions`. Its `Settings` apply to that call only, and so does the visibility `SetVisibility(path, visibility)` sets on dotted property paths, such as `reference.name`, which RQL adds to the graph before it builds the rest of it:
